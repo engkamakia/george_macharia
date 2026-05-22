@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio | George Macharia</title>
+  <meta name="description" content="Learn about George Macharia – his background, professional experience in data analytics, web technologies, and his passion for community impact." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .bio-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      padding-bottom: 5rem;
+      align-items: start;
+    }
+    .bio-sidebar { position: sticky; top: 88px; }
+    .profile-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .profile-card img {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .profile-card h2 { font-family:'Outfit',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:.3rem; }
+    .profile-card .role { font-size:.82rem; color:var(--accent); font-weight:600; margin-bottom:1.5rem; }
+    .profile-divider { height:1px; background:var(--card-border); margin:1.2rem 0; }
+    .quick-info li {
+      list-style:none; display:flex; align-items:flex-start; gap:.6rem;
+      font-size:.85rem; color:var(--text-muted); margin-bottom:.8rem; text-align:left;
+    }
+    .quick-info li strong { color:var(--white); display:block; font-size:.86rem; }
+    .bio-section { margin-bottom:2.8rem; }
+    .bio-section h2 {
+      font-family:'Outfit',sans-serif; font-size:1.3rem; font-weight:700;
+      margin-bottom:1rem; display:flex; align-items:center; gap:.6rem;
+    }
+    .bio-section h2::after { content:''; flex:1; height:1px; background:var(--card-border); margin-left:.5rem; }
+    .bio-text { font-size:1rem; color:#b8cfe8; line-height:1.85; }
+    .bio-text strong { color:var(--white); }
+    .skills-list {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem;
+    }
+    .skill-item {
+      background:var(--card-bg); border:1px solid var(--card-border);
+      border-radius:10px; padding:1rem 1.2rem;
+      backdrop-filter:blur(8px); transition:all var(--transition);
+    }
+    .skill-item:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .skill-name { font-weight:600; font-size:.9rem; margin-bottom:.5rem; }
+    .skill-bar { height:4px; background:rgba(255,255,255,.08); border-radius:4px; overflow:hidden; }
+    .skill-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--primary-lt)); border-radius:4px; }
+    .values-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .value-card {
+      background:var(--card-bg); border:1px solid var(--card-border);
+      border-radius:var(--radius); padding:1.4rem;
+      backdrop-filter:blur(8px); transition:all var(--transition);
+    }
+    .value-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+    .value-card .v-icon { font-size:1.6rem; margin-bottom:.6rem; }
+    .value-card h3 { font-size:.95rem; font-weight:600; margin-bottom:.3rem; }
+    .value-card p { font-size:.85rem; color:var(--text-muted); line-height:1.6; }
+    .bio-cta { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem; }
+    @media(max-width:900px){
+      .bio-layout{grid-template-columns:1fr;}
+      .bio-sidebar{position:static;}
+      .values-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">George Macharia</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bio.html" class="active">Bio</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="elevator-pitch.html">Elevator Pitch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="fade-up">About Me</h1>
+      <p class="fade-up delay-1">My story, skills and professional journey</p>
+      <div class="divider fade-up delay-2"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="bio-layout">
+
+        <!-- Sidebar -->
+        <aside class="bio-sidebar fade-in delay-1">
+          <div class="profile-card">
+            <img src="george-macharia.jpg" alt="George Macharia" />
+            <h2>George Macharia</h2>
+            <p class="role">Aspiring Data Analytics Professional</p>
+            <div class="profile-divider"></div>
+            <ul class="quick-info">
+              <li><span>🎯</span><div><strong>Focus</strong>Data Analytics &amp; Digital Solutions</div></li>
+              <li><span>💡</span><div><strong>Passion</strong>Technology &amp; Innovation</div></li>
+              <li><span>🌍</span><div><strong>Mission</strong>Community Impact Through Data</div></li>
+              <li><span>📚</span><div><strong>Status</strong>Continuous Learner</div></li>
+            </ul>
+            <div class="profile-divider"></div>
+            <a href="portfolio.html" class="btn btn-primary" id="sidebar-portfolio-btn" style="width:100%;justify-content:center;">
+              View Portfolio
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+          <div class="bio-section fade-up delay-1">
+            <h2>👤 Who I Am</h2>
+            <p class="bio-text">
+              George Macharia is an <strong>aspiring Data Analytics professional</strong> passionate about technology,
+              innovation, and problem-solving. He is focused on building skills in data analysis, digital tools, and
+              technology-driven solutions that can positively impact communities and organizations.
+            </p>
+            <br>
+            <p class="bio-text">
+              George has experience in <strong>customer service, web technologies, and collaborative projects</strong>,
+              and he is committed to continuous learning and professional growth. His goal is to use technology and
+              data to help organizations <strong>make informed decisions and create meaningful change</strong>.
+            </p>
+          </div>
+
+          <div class="bio-section fade-up delay-2">
+            <h2>⚙️ Skills &amp; Competencies</h2>
+            <div class="skills-list">
+              <div class="skill-item"><div class="skill-name">Data Analysis</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+              <div class="skill-item"><div class="skill-name">Web Technologies</div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+              <div class="skill-item"><div class="skill-name">Digital Tools</div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+              <div class="skill-item"><div class="skill-name">Customer Service</div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+              <div class="skill-item"><div class="skill-name">Problem-Solving</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+              <div class="skill-item"><div class="skill-name">Collaboration</div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+            </div>
+          </div>
+
+          <div class="bio-section fade-up delay-3">
+            <h2>🌟 Core Values</h2>
+            <div class="values-grid">
+              <div class="value-card"><div class="v-icon">🔍</div><h3>Data-Driven Thinking</h3><p>Believing in evidence-based decisions that lead to real, measurable outcomes.</p></div>
+              <div class="value-card"><div class="v-icon">🤝</div><h3>Collaboration</h3><p>Thriving in team environments and learning from diverse perspectives.</p></div>
+              <div class="value-card"><div class="v-icon">📈</div><h3>Continuous Growth</h3><p>Committed to lifelong learning and staying current with technology.</p></div>
+              <div class="value-card"><div class="v-icon">🌍</div><h3>Community Impact</h3><p>Using technology as a tool to uplift communities and drive positive change.</p></div>
+            </div>
+          </div>
+
+          <div class="bio-section fade-up delay-4">
+            <h2>🚀 What's Next</h2>
+            <p class="bio-text" style="margin-bottom:1.5rem;">
+              George is actively building his data analytics portfolio and seeking opportunities to apply his skills
+              in real-world settings — through internships, collaborative projects, or professional roles.
+            </p>
+            <div class="bio-cta">
+              <a href="portfolio.html" class="btn btn-primary" id="bio-portfolio-btn">💼 View Portfolio</a>
+              <a href="elevator-pitch.html" class="btn btn-outline" id="bio-pitch-btn">🎤 Elevator Pitch</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 George Macharia &nbsp;·&nbsp;
+        <a href="index.html">Home</a> &nbsp;·&nbsp;
+        <a href="portfolio.html">Portfolio</a> &nbsp;·&nbsp;
+        <a href="elevator-pitch.html">Elevator Pitch</a>
+      </p>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('nav-toggle');
+    const links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | George Macharia</title>
+  <meta name="description" content="George Macharia's portfolio – showcasing data analytics projects, team pitch and presentation slides." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .port-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .port-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 40px rgba(0,180,216,0.15);
+    }
+    .port-card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .port-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .port-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+    .port-badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.25);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Featured card */
+    .port-card.featured {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      gap: 2rem;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(0,180,216,0.08) 0%, rgba(15,76,129,0.15) 100%);
+    }
+    .port-card.featured .card-icon { font-size: 4rem; flex-shrink: 0; }
+    .port-card.featured .card-body { flex: 1; }
+    .port-card.featured h3 { font-size: 1.4rem; }
+    .port-card-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* Placeholder notice */
+    .placeholder-notice {
+      background: rgba(0,180,216,0.05);
+      border: 1px dashed rgba(0,180,216,0.3);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .placeholder-notice p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
+    .placeholder-notice strong { color: var(--white); }
+
+    @media(max-width:768px){
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .port-card.featured { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">George Macharia</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bio.html">Bio</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="elevator-pitch.html">Elevator Pitch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="fade-up">My Portfolio</h1>
+      <p class="fade-up delay-1">Projects, presentations and collaborative work</p>
+      <div class="divider fade-up delay-2"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container" style="padding-bottom:5rem;">
+
+      <!-- Placeholder notice -->
+      <div class="placeholder-notice fade-up">
+        <p style="font-size:2rem;margin-bottom:0.8rem;">🚧</p>
+        <p>
+          <strong>Portfolio in Progress</strong><br>
+          This portfolio is actively being built. Below you will find my team pitch video and team slides deck.
+          More projects and case studies will be added as I continue building skills in data analytics and digital solutions.
+        </p>
+      </div>
+
+      <!-- Portfolio cards -->
+      <div class="portfolio-grid">
+
+        <!-- Featured: Team Pitch -->
+        <div class="port-card featured fade-up delay-1">
+          <div class="card-icon">🎥</div>
+          <div class="card-body">
+            <span class="port-badge">Team Project</span>
+            <h3>Team Pitch Video</h3>
+            <p>
+              Our team's pitch presentation showcasing a data-driven solution designed to address a real-world
+              challenge. Watch the full pitch to learn about our approach, methodology, and proposed impact.
+            </p>
+            <div class="port-card-links">
+              <a href="#" class="btn btn-primary" id="pitch-video-btn">
+                ▶ Watch Pitch Video
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Slides -->
+        <div class="port-card fade-up delay-2">
+          <div class="card-icon">📊</div>
+          <span class="port-badge">Presentation</span>
+          <h3>Team Slides Deck</h3>
+          <p>
+            Access our full presentation slides covering our research, data analysis, insights, and
+            recommendations. The deck is available as a PDF for easy viewing.
+          </p>
+          <a href="#" class="btn btn-outline" id="slides-btn">📄 View Slides (PDF)</a>
+        </div>
+
+        <!-- Data Analytics -->
+        <div class="port-card fade-up delay-3">
+          <div class="card-icon">📈</div>
+          <span class="port-badge">Coming Soon</span>
+          <h3>Data Analytics Projects</h3>
+          <p>
+            Case studies and analysis projects demonstrating skills in data cleaning, visualization,
+            and storytelling with data. Dashboards and reports to be added soon.
+          </p>
+          <span class="tag">In Progress</span>
+        </div>
+
+      </div>
+
+      <!-- Skills used -->
+      <div style="margin-top:1rem;">
+        <h2 style="font-family:'Outfit',sans-serif;font-size:1.1rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;font-size:0.85rem;">
+          Tools &amp; Technologies
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+          <span class="tag">Google Slides</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Web Technologies</span>
+          <span class="tag">Digital Tools</span>
+          <span class="tag">Collaborative Projects</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 George Macharia &nbsp;·&nbsp;
+        <a href="index.html">Home</a> &nbsp;·&nbsp;
+        <a href="bio.html">Bio</a> &nbsp;·&nbsp;
+        <a href="elevator-pitch.html">Elevator Pitch</a>
+      </p>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('nav-toggle');
+    const links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+  </script>
+</body>
+</html>

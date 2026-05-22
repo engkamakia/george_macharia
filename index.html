@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>George Macharia | Data Analytics Professional</title>
+  <meta name="description" content="George Macharia – aspiring Data Analytics professional passionate about technology, innovation and problem-solving. Explore his bio, portfolio and elevator pitch." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ── */
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      padding: 4rem 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.25);
+      border-radius: 50px;
+      padding: 0.35rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse-ring 1.6s ease infinite;
+    }
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 .name-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary-lt) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-tagline {
+      font-size: 1.18rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+    .hero-tagline strong { color: var(--white); }
+
+    /* CTA nav cards */
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .nav-card {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+      transition: all var(--transition);
+    }
+    .nav-card:hover {
+      background: rgba(0,180,216,0.15);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,180,216,0.2);
+    }
+    .nav-card .icon {
+      font-size: 1.2rem;
+    }
+
+    /* Scroll cue */
+    .scroll-cue {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .scroll-cue::before {
+      content: '';
+      width: 20px; height: 34px;
+      border: 2px solid var(--card-border);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    /* Photo side */
+    .hero-photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-photo {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      position: relative;
+      z-index: 2;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 0 8px rgba(0,180,216,0.12), 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .photo-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 3;
+      background: linear-gradient(135deg, var(--accent), var(--primary-lt));
+      color: var(--dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(0,180,216,0.4);
+    }
+
+    /* ── Skills strip ── */
+    .skills-strip {
+      padding: 5rem 0 4rem;
+    }
+    .skills-strip h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* ── About strip ── */
+    .about-strip {
+      padding: 3rem 0 5rem;
+    }
+    .about-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: all var(--transition);
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .stat-card .stat-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    .stat-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .stat-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-photo-wrap { order: -1; }
+      .hero-photo { width: 240px; height: 240px; }
+      .hero-tagline { margin: 0 auto 2.5rem; }
+      .hero-links { justify-content: center; }
+      .about-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .about-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">George Macharia</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="bio.html">Bio</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="elevator-pitch.html">Elevator Pitch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Text -->
+        <div>
+          <div class="hero-eyebrow fade-up">Available for Opportunities</div>
+          <h1 class="fade-up delay-1">
+            Hi, I'm<br>
+            <span class="name-accent">George Macharia</span>
+          </h1>
+          <p class="hero-tagline fade-up delay-2">
+            <strong>Aspiring Data Analytics Professional</strong> passionate about technology, innovation, and
+            data-driven solutions that create meaningful change in communities and organizations.
+          </p>
+
+          <!-- Page links -->
+          <div class="hero-links fade-up delay-3">
+            <a href="bio.html" class="nav-card" id="link-bio">
+              <span class="icon">👤</span> My Bio
+            </a>
+            <a href="portfolio.html" class="nav-card" id="link-portfolio">
+              <span class="icon">💼</span> Portfolio
+            </a>
+            <a href="elevator-pitch.html" class="nav-card" id="link-pitch">
+              <span class="icon">🎤</span> Elevator Pitch
+            </a>
+          </div>
+
+          <div class="scroll-cue fade-up delay-4">Scroll to explore</div>
+        </div>
+
+        <!-- Photo -->
+        <div class="hero-photo-wrap fade-in delay-2">
+          <img src="george-macharia.jpg" alt="George Macharia – Data Analytics Professional" class="hero-photo" />
+          <div class="photo-badge">📊 Data Analytics</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills ── -->
+  <section class="skills-strip">
+    <div class="container">
+      <h2>Core Focus Areas</h2>
+      <div class="skills-grid">
+        <span class="tag">Data Analysis</span>
+        <span class="tag">Digital Tools</span>
+        <span class="tag">Web Technologies</span>
+        <span class="tag">Problem-Solving</span>
+        <span class="tag">Customer Service</span>
+        <span class="tag">Technology-Driven Solutions</span>
+        <span class="tag">Collaborative Projects</span>
+        <span class="tag">Continuous Learning</span>
+        <span class="tag">Innovation</span>
+        <span class="tag">Community Impact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About cards ── -->
+  <section class="about-strip">
+    <div class="container">
+      <div class="about-card">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <h3>Data</h3>
+          <p>Focused on turning raw data into actionable insights for smarter decisions</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌍</div>
+          <h3>Impact</h3>
+          <p>Committed to using technology to positively transform communities and organizations</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <h3>Growth</h3>
+          <p>Dedicated to continuous professional development and embracing new technologies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <p>© 2025 George Macharia &nbsp;·&nbsp;
+        <a href="bio.html">Bio</a> &nbsp;·&nbsp;
+        <a href="portfolio.html">Portfolio</a> &nbsp;·&nbsp;
+        <a href="elevator-pitch.html">Elevator Pitch</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    const links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+  </script>
+</body>
+</html>

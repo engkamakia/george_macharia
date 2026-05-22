@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elevator Pitch | George Macharia</title>
+  <meta name="description" content="George Macharia's elevator pitch – a brief introduction to who he is, what he does, and the value he brings as an aspiring Data Analytics professional." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pitch-hero {
+      text-align: center;
+      padding: 3rem 0 4rem;
+    }
+    .pitch-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--white) 0%, var(--accent-lt) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .pitch-hero p { color: var(--text-muted); font-size: 1.05rem; }
+    .pitch-hero .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--primary-lt));
+      margin: 1.2rem auto 0; border-radius: 2px;
+    }
+
+    /* Video placeholder */
+    .video-placeholder {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      aspect-ratio: 16 / 9;
+      max-width: 780px;
+      margin: 0 auto 3rem;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+    .video-placeholder:hover { border-color: var(--accent); }
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(0,180,216,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .play-btn {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary-lt));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 0 0 rgba(0,180,216,0.4);
+      animation: pulse-play 2s ease infinite;
+      position: relative; z-index: 1;
+    }
+    @keyframes pulse-play {
+      0%   { box-shadow: 0 0 0 0   rgba(0,180,216,0.4); }
+      70%  { box-shadow: 0 0 0 20px rgba(0,180,216,0);   }
+      100% { box-shadow: 0 0 0 0   rgba(0,180,216,0);    }
+    }
+    .video-placeholder .vp-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      position: relative; z-index: 1;
+    }
+    .video-placeholder .vp-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      position: relative; z-index: 1;
+    }
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.25);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      position: relative; z-index: 1;
+    }
+
+    /* Key points */
+    .pitch-points {
+      max-width: 780px;
+      margin: 0 auto 4rem;
+    }
+    .pitch-points h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .points-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .point-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition);
+    }
+    .point-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .point-card .p-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .point-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .point-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* Script preview */
+    .pitch-script {
+      max-width: 780px;
+      margin: 0 auto 4rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .pitch-script h2 { font-family:'Outfit',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:1.2rem; }
+    .pitch-script p { font-size:1rem; color:#b8cfe8; line-height:1.9; margin-bottom:1rem; }
+    .pitch-script p:last-child { margin-bottom:0; }
+    .pitch-script strong { color: var(--white); }
+    .pitch-script em { color: var(--accent-lt); font-style: normal; }
+
+    @media(max-width:600px){ .points-list{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">George Macharia</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bio.html">Bio</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="elevator-pitch.html" class="active">Elevator Pitch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="pitch-hero">
+        <h1 class="fade-up">Elevator Pitch</h1>
+        <p class="fade-up delay-1">A 60-second introduction to who I am and what I bring</p>
+        <div class="divider fade-up delay-2"></div>
+      </div>
+
+      <!-- Video placeholder -->
+      <div class="video-placeholder fade-up delay-2">
+        <div class="coming-soon-badge">🎬 Video Coming Soon</div>
+        <div class="play-btn">▶</div>
+        <p class="vp-label">Elevator Pitch Video</p>
+        <p class="vp-sub">George Macharia · Aspiring Data Analytics Professional</p>
+      </div>
+
+      <!-- Key pitch points -->
+      <div class="pitch-points">
+        <h2 class="fade-up">What I Bring to the Table</h2>
+        <div class="points-list">
+          <div class="point-card fade-up delay-1">
+            <div class="p-icon">📊</div>
+            <h3>Data Analytics Skills</h3>
+            <p>Building expertise in data analysis and digital tools to turn complex data into clear, actionable insights.</p>
+          </div>
+          <div class="point-card fade-up delay-2">
+            <div class="p-icon">💡</div>
+            <h3>Innovation Mindset</h3>
+            <p>Passionate about technology-driven solutions that address real-world challenges with creativity and precision.</p>
+          </div>
+          <div class="point-card fade-up delay-3">
+            <div class="p-icon">🤝</div>
+            <h3>Collaborative Spirit</h3>
+            <p>Proven ability to work in diverse team environments, bringing both customer service and technical project experience.</p>
+          </div>
+          <div class="point-card fade-up delay-4">
+            <div class="p-icon">🌍</div>
+            <h3>Purpose-Driven</h3>
+            <p>Motivated by meaningful impact — using data and technology to help communities and organizations thrive.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Written pitch -->
+      <div class="pitch-script fade-up">
+        <h2>📝 My Pitch (Written Version)</h2>
+        <p>
+          Hi, my name is <strong>George Macharia</strong>, and I'm an <em>aspiring Data Analytics professional</em>
+          passionate about technology, innovation, and problem-solving.
+        </p>
+        <p>
+          I'm focused on building skills in <strong>data analysis, digital tools, and technology-driven solutions</strong>
+          that can positively impact communities and organizations. I have experience in customer service, web technologies,
+          and collaborative projects.
+        </p>
+        <p>
+          My goal is simple: to use <strong>technology and data</strong> to help organizations make informed decisions
+          and create meaningful change. I'm committed to continuous learning and professional growth, and I'm eager to
+          bring that energy to new challenges and opportunities.
+        </p>
+        <p>
+          <em>Let's connect and explore how I can contribute to your team.</em>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 George Macharia &nbsp;·&nbsp;
+        <a href="index.html">Home</a> &nbsp;·&nbsp;
+        <a href="bio.html">Bio</a> &nbsp;·&nbsp;
+        <a href="portfolio.html">Portfolio</a>
+      </p>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('nav-toggle');
+    const links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+  </script>
+</body>
+</html>
